@@ -26,10 +26,11 @@ html,body{height:100%;background:#1c0710;overflow:hidden}
 <main class="track" id="t">
 <section class="slide" aria-label="Couverture : le dîner avant-première, Dîner N°2"><div class="frame"><img src="slide1.jpg" alt="Couverture : le dîner avant-première, Dîner N°2"></div></section>
 <section class="slide" aria-label="Le programme de la soirée"><div class="frame"><img src="slide2.jpg" alt="Le programme de la soirée"></div></section>
+<section class="slide" aria-label="Les convives du dîner"><div class="frame"><img src="slide3.jpg" alt="Les convives du dîner"><a href="https://www.linkedin.com/in/noa-cherdel/" target="_blank" rel="noopener" aria-label="LinkedIn de Noa" style="left:11.574%;top:20.088%;width:23.148%;height:23.111%"></a><a href="https://www.linkedin.com/in/lin-celine1708/" target="_blank" rel="noopener" aria-label="LinkedIn de Céline" style="left:38.426%;top:20.088%;width:23.148%;height:23.111%"></a><a href="https://www.linkedin.com/in/fmleon/" target="_blank" rel="noopener" aria-label="LinkedIn de Flora Marie" style="left:65.278%;top:20.088%;width:23.148%;height:23.111%"></a></div></section>
 </main>
 <button class="nav prev" aria-label="Slide précédente">&#8249;</button>
 <button class="nav next" aria-label="Slide suivante">&#8250;</button>
-<nav class="dots" aria-label="Slides"><button aria-label="Slide 1"></button><button aria-label="Slide 2"></button></nav>
+<nav class="dots" aria-label="Slides"><button aria-label="Slide 1"></button><button aria-label="Slide 2"></button><button aria-label="Slide 3"></button></nav>
 <script>
 const t=document.getElementById('t'),dots=[...document.querySelectorAll('.dots button')];
 const cur=()=>Math.round(t.scrollLeft/t.clientWidth);
