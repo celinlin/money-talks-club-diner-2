@@ -16,6 +16,9 @@
 <tr><td align="center" width="20%"><a href="https://www.linkedin.com/in/imanebenmaissa/"><img src="convives/imane-benmaissa.jpg" width="140" alt="Imane Benmaissa"></a><br><a href="https://www.linkedin.com/in/imanebenmaissa/"><b>Imane</b><br>Benmaissa</a></td><td align="center" width="20%"><a href="https://www.linkedin.com/in/kamissacisse/"><img src="convives/kamissa-cisse.jpg" width="140" alt="Kamissa Cisse"></a><br><a href="https://www.linkedin.com/in/kamissacisse/"><b>Kamissa</b><br>Cisse</a></td><td align="center" width="20%"><a href="https://www.linkedin.com/in/koki-hunault/"><img src="convives/koki-hunault.jpg" width="140" alt="Koki Hunault"></a><br><a href="https://www.linkedin.com/in/koki-hunault/"><b>Koki</b><br>Hunault</a></td><td align="center" width="20%"><a href="https://www.linkedin.com/in/manon-cabaret-8ab7b7202/"><img src="convives/manon-cabaret.jpg" width="140" alt="Manon Cabaret"></a><br><a href="https://www.linkedin.com/in/manon-cabaret-8ab7b7202/"><b>Manon</b><br>Cabaret</a></td><td align="center" width="20%"><a href="https://www.linkedin.com/in/mariama-diakhaby/"><img src="convives/mariama-diakhaby.jpg" width="140" alt="Mariama Diakhaby"></a><br><a href="https://www.linkedin.com/in/mariama-diakhaby/"><b>Mariama</b><br>Diakhaby</a></td></tr>
 </table>
 
+<h2 align="center">Nos réseaux</h2>
+<p align="center"><a href="https://www.linkedin.com/company/money-talks-club-women">LinkedIn : Money Talks Club</a> · <a href="https://www.instagram.com/_moneytalksclub">Instagram : @_moneytalksclub</a></p>
+
 <h2 align="center">Le programme</h2>
 <p align="center"><img src="slide2.jpg?v=1796673208" width="420" alt="Le programme du dîner"></p>
 
