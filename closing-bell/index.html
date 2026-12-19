@@ -16,15 +16,10 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--plum);color:var(--cream);font:16px/1.5 Poppins,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
-.bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#4f1c34 0%,#2c0f1e 62%,#1a0710 100%)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
-.b1{width:60vmax;height:60vmax;left:-20vmax;top:-15vmax;background:#7a2e4a}
-.b2{width:50vmax;height:50vmax;right:-20vmax;bottom:-10vmax;background:#c46a8a;opacity:.28;animation-duration:22s}
-.b3{width:30vmax;height:30vmax;left:40%;top:55%;background:#c9a25e;opacity:.12;animation-duration:26s}
-@keyframes drift{to{transform:translate(8vmax,6vmax) scale(1.15)}}
+.bg{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#4a1a30 0%,#2c0f1e 70%,#240b18 100%)}
 .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.3px);background-size:5px 5px;mix-blend-mode:overlay}
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-#dust{z-index:0}#confetti{z-index:50}
+#confetti{z-index:50}
 
 main{position:relative;z-index:1;height:100%;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:max(22px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))}
 .top{text-align:center}
@@ -48,9 +43,8 @@ h1 i{color:var(--pink)}
 .front{background:var(--cream);color:var(--plum)}
 .front::before{content:'';position:absolute;inset:0;background-image:radial-gradient(#d9cfbd 1px,transparent 1.3px);background-size:7px 7px;opacity:.5}
 .backc{background:linear-gradient(160deg,#8a3352,#6a2140);color:var(--pink2)}
-.holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.85;
-background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.9),transparent 38%),
-linear-gradient(115deg,transparent 20%,rgba(242,195,207,.6) 40%,rgba(201,162,94,.6) 50%,rgba(247,211,220,.6) 60%,transparent 80%) var(--hx,50%) 0/300% 100%}
+.holo{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.6;
+background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.55),transparent 45%)}
 .c{position:absolute;left:0;right:0;text-align:center}
 .arc{position:absolute;left:30px;top:12px;width:240px;height:56px;overflow:visible}
 .arc text{font:500 9.5px Poppins;letter-spacing:.3em;fill:var(--wine)}
@@ -116,9 +110,7 @@ transition:transform .5s cubic-bezier(.5,-0.6,.6,1.6),opacity .4s}
 .cd b{display:block;font:500 34px/1 'Bodoni Moda',serif;color:var(--cream);font-variant-numeric:tabular-nums}
 .cd small{font-size:10px;letter-spacing:.25em;color:var(--gold)}
 .lbl{font-size:11px;letter-spacing:.35em;color:var(--gold)}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,380px);margin:0 auto;min-height:54px;border-radius:999px;background:var(--pink);color:var(--plum);font:500 15px Poppins;letter-spacing:.08em;text-decoration:none;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(242,195,207,.25)}
-.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.8s 2s ease-in-out infinite}
-@keyframes shine{40%,100%{transform:translateX(100%)}}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:min(100%,380px);margin:0 auto;min-height:54px;border-radius:999px;background:var(--pink);color:var(--plum);font:500 15px Poppins;letter-spacing:.08em;text-decoration:none;position:relative;overflow:hidden;}
 .row{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:10px}
 .lnk{display:inline-flex;align-items:center;background:none;border:0;color:var(--cream);opacity:.8;font:13px Poppins;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0 4px}
 .lnk:focus-visible,.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
@@ -128,8 +120,7 @@ transition:transform .5s cubic-bezier(.5,-0.6,.6,1.6),opacity .4s}
 </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="grain"></span></div>
-<canvas id="dust" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true"><span class="grain"></span></div>
 
 <main id="app">
  <header class="top">
@@ -240,7 +231,6 @@ requestAnimationFrame(idle);
 function say(s){hint.textContent=s}
 function open(){
  state='open';app.classList.add('opened');hit.setAttribute('aria-label','Retourner le billet');
- burst(innerWidth/2,innerHeight*.45,40);
  setTimeout(()=>say('Retourne-le · tire le talon ↓'),900);
 }
 function flip(){app.classList.toggle('flipped')}
@@ -248,8 +238,7 @@ function tear(){
  if(state==='torn')return;state='torn';app.classList.remove('flipped');app.classList.add('torn');
  try{navigator.vibrate&&navigator.vibrate([30,40,60])}catch(_){}
  const r=stub.getBoundingClientRect();
- setTimeout(()=>{burst(r.left+r.width/2,r.top,160)},120);
- setTimeout(()=>burst(innerWidth/2,innerHeight*.62,60),1150);
+ setTimeout(()=>{burst(r.left+r.width/2,r.top,36)},80);
  tick();
 }
 hit.addEventListener('click',e=>{askGyro();if(state==='closed')return open();if(state!=='open'||moved)return;
@@ -279,19 +268,15 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-/* canvases: gold dust + confetti */
-const dc=$('dust'),cc=$('confetti'),dx=dc.getContext('2d'),cx=cc.getContext('2d');
+/* paper bits when the stub tears */
+const cc=$('confetti'),cx=cc.getContext('2d');
 let W,H,dpr;
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const c of[dc,cc]){c.width=W*dpr;c.height=H*dpr}dx.setTransform(dpr,0,0,dpr,0,0);cx.setTransform(dpr,0,0,dpr,0,0)}
+function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cc.width=W*dpr;cc.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener('resize',size);size();
-const dust=Array.from({length:46},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,v:Math.random()*.25+.05,p:Math.random()*6}));
-const bits=[];const cols=['#f2c3cf','#c9a25e','#f4eee2','#e8c98a','#b8506f'];
-function burst(x,y,n){if(reduce)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=Math.random()*9+3;
- bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:Math.random()*7+4,h:Math.random()*4+2,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:1,circle:Math.random()<.25})}}
+const bits=[];const cols=['#f4eee2','#efe6d3','#f2c3cf'];
+function burst(x,y,n){if(reduce)return;for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*2.2,s=Math.random()*5+2;
+ bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:Math.random()*5+3,h:Math.random()*5+3,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[i%cols.length],life:1,circle:Math.random()<.6})}}
 function loop(t){
- dx.clearRect(0,0,W,H);
- for(const d of dust){d.y-=d.v/H*4;if(d.y<-.02)d.y=1.02;const a=.35+.35*Math.sin(t/700+d.p);
-  dx.fillStyle=`rgba(232,201,138,${a})`;dx.beginPath();dx.arc(d.x*W+Math.sin(t/2000+d.p)*8,d.y*H,d.r,0,7);dx.fill()}
  cx.clearRect(0,0,W,H);
  for(let i=bits.length-1;i>=0;i--){const b=bits[i];b.vy+=.32;b.vx*=.985;b.x+=b.vx;b.y+=b.vy;b.r+=b.vr;b.life-=.007;
   if(b.y>H+20||b.life<=0){bits.splice(i,1);continue}
